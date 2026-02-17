@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hostel Express | 10 Min Delivery</title>
+    <style>
+        body { font-family: sans-serif; background: #f1f3f6; margin: 0; padding-bottom: 50px; }
+        header { background: #2874f0; color: white; padding: 10px; text-align: center; }
+        .product-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 10px; }
+        .card { background: white; padding: 10px; border-radius: 8px; text-align: center; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .card img { width: 80px; height: 80px; }
+        .price { color: #388e3c; font-weight: bold; }
+        .order-btn { background: #fb641b; color: white; border: none; padding: 8px; width: 100%; border-radius: 4px; margin-top: 5px; cursor: pointer; }
+        
+        /* Popup & Custom Alert Design */
+        .popup { display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); 
+                  background: white; padding: 20px; border-radius: 10px; box-shadow: 0 0 20px rgba(0,0,0,0.5); width: 85%; z-index: 100; }
+        input { width: 90%; padding: 10px; margin: 5px 0; border: 1px solid #ccc; border-radius: 4px; }
+        
+        .custom-alert { display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); 
+                        background: #2874f0; color: white; padding: 20px; border-radius: 10px; text-align: center; z-index: 200; width: 80%; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Hostel Express</h1>
+    <p>10 Minute Fast Delivery</p>
+</header>
+
+<div class="product-list">
+    <div class="card">
+        <img src="https://cdn-icons-png.flaticon.com/512/3308/3308336.png" alt="Book">
+        <h4>Classwork Book</h4>
+        <p class="price">₹40</p>
+        <button class="order-btn" onclick="openOrder('Classwork Book', 40)">Order</button>
+    </div>
+    <div class="card">
+        <img src="https://cdn-icons-png.flaticon.com/512/2553/2553691.png" alt="Snacks">
+        <h4>Lays Chips</h4>
+        <p class="price">₹20</p>
+        <button class="order-btn" onclick="openOrder('Lays Chips', 20)">Order</button>
+    </div>
+</div>
+
+<div id="orderPopup" class="popup">
+    <h3 id="itemTitle"></h3>
+    <p style="font-size: 0.8em; color: red;">* Item price Cash ivvali. Delivery charge ₹10 Draft lo add avthundi.</p>
+    
+    <input type="text" id="custName" placeholder="Mee Peru (Customer Name)">
+    <input type="text" id="roomNo" placeholder="Room Number">
+    <input type="password" id="agentCode" placeholder="Agent Secret Code (101-105)">
+
+    <button class="order-btn" onclick="submitOrder()">Confirm Order</button>
+    <button onclick="closeOrder()" style="width:100%; background:#777; color:white; border:none; padding:8px; margin-top:5px; border-radius:4px;">Cancel</button>
+</div>
+
+<div id="officialAlert" class="custom-alert">
+    <h2 style="margin:0;">HOSTEL EXPRESS OFFICIAL</h2>
+    <hr>
+    <p id="alertMsg"></p>
+    <button onclick="hideAlert()" style="background:white; color:#2874f0; border:none; padding:10px 20px; border-radius:5px; cursor:pointer; font-weight:bold;">OK</button>
+</div>
+
+<script>
+    let selectedItem = "";
+    let selectedPrice = 0;
+    
+    // Agent codes for your 5 members
+    const validCodes = ["101", "102", "103", "104", "105"];
+
+    function openOrder(name, price) {
+        selectedItem = name;
+        selectedPrice = price;
+        document.getElementById('itemTitle').innerText = name + " - ₹" + price;
+        document.getElementById('orderPopup').style.display = 'block';
+    }
+
+    function closeOrder() {
+        document.getElementById('orderPopup').style.display = 'none';
+    }
+
+    function submitOrder() {
+        let name = document.getElementById('custName').value;
+        let room = document.getElementById('roomNo').value;
+        let code = document.getElementById('agentCode').value;
+
+        if(!validCodes.includes(code)) {
+            alert("Wrong Agent Code! Ask your delivery boy for the code.");
+            return;
+        }
+
+        if(name == "" || room == "") {
+            alert("Please enter Name and Room Number!");
+            return;
+        }
+
+        // Showing official custom alert
+        document.getElementById('alertMsg').innerHTML = 
+            `Order Successful!<br><br>Item: ${selectedItem}<br>Agent Code: ${code}<br>Delivery Charge ₹10 added to Draft!`;
+        document.getElementById('officialAlert').style.display = 'block';
+        closeOrder();
+    }
+
+    function hideAlert() {
+        document.getElementById('officialAlert').style.display = 'none';
+        location.reload(); // Refresh after order
+    }
+</script>
+
+</body>
+</html>
